@@ -12,11 +12,12 @@ import androidx.navigation.compose.rememberNavController
 import com.rockers.celestique.navigation.Routes
 import com.rockers.celestique.ui.screens.auth.LoginScreen
 import com.rockers.celestique.ui.screens.auth.RegisterScreen
-import com.rockers.celestique.ui.screens.auth.WelcomeScreen   // ✅ FIXED IMPORT
+import com.rockers.celestique.ui.screens.auth.WelcomeScreen
 import com.rockers.celestique.ui.screens.main.HomeScreen
 import com.rockers.celestique.ui.theme.CelestiqueTheme
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -39,25 +40,25 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Routes.Welcome.route // ✅ App opens with Welcome
+        startDestination = Routes.Welcome.route
     ) {
 
-        // 🌟 Welcome Screen (First Launch)
+        // 🌟 Welcome Screen
         composable(Routes.Welcome.route) {
             WelcomeScreen(navController)
         }
 
-        // 🔐 Login
+        // 🔐 Login Screen
         composable(Routes.Login.route) {
             LoginScreen(navController)
         }
 
-        // 📝 Register
+        // 📝 Register Screen
         composable(Routes.Register.route) {
             RegisterScreen(navController)
         }
 
-        // 🏠 Home
+        // 🏠 Home Screen
         composable(Routes.Home.route) {
             HomeScreen()
         }

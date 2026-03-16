@@ -32,7 +32,7 @@ import com.rockers.celestique.navigation.Routes
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-// 🎨 Violet Theme Colors (UNCHANGED)
+// 🎨 Violet Theme Colors
 private val VioletPrimary = Color(0xFF7C4DFF)
 private val VioletSoft = Color(0xFFEDE7F6)
 private val VioletDarkText = Color(0xFF2E1A47)
@@ -51,12 +51,13 @@ fun LoginScreen(navController: NavHostController) {
 
     // Animations
     var visible by remember { mutableStateOf(false) }
+
     LaunchedEffect(Unit) {
         delay(100)
         visible = true
     }
 
-    // 🌸 Violet + White Gradient Background
+    // Background
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -70,6 +71,7 @@ fun LoginScreen(navController: NavHostController) {
                 )
             )
     ) {
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -80,11 +82,12 @@ fun LoginScreen(navController: NavHostController) {
             verticalArrangement = Arrangement.Center
         ) {
 
-            // 🔮 Header
+            // Header
             AnimatedVisibility(
                 visible = visible,
                 enter = fadeIn() + expandVertically()
             ) {
+
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
                     Surface(
@@ -123,11 +126,12 @@ fun LoginScreen(navController: NavHostController) {
 
             Spacer(modifier = Modifier.height(40.dp))
 
-            // ✍️ Form
+            // Login Form
             AnimatedVisibility(
                 visible = visible,
                 enter = slideInVertically { it / 2 } + fadeIn()
             ) {
+
                 Column(modifier = Modifier.fillMaxWidth()) {
 
                     OutlinedTextField(
@@ -137,9 +141,7 @@ fun LoginScreen(navController: NavHostController) {
                             errorMessage = ""
                         },
                         label = { Text("Email Address") },
-                        leadingIcon = {
-                            Icon(Icons.Default.Email, null)
-                        },
+                        leadingIcon = { Icon(Icons.Default.Email, null) },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
                         singleLine = true,
@@ -153,8 +155,7 @@ fun LoginScreen(navController: NavHostController) {
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = VioletPrimary,
                             focusedLabelColor = VioletPrimary,
-                            cursorColor = VioletPrimary,
-                            focusedLeadingIconColor = VioletPrimary
+                            cursorColor = VioletPrimary
                         )
                     )
 
@@ -167,9 +168,7 @@ fun LoginScreen(navController: NavHostController) {
                             errorMessage = ""
                         },
                         label = { Text("Password") },
-                        leadingIcon = {
-                            Icon(Icons.Default.Lock, null)
-                        },
+                        leadingIcon = { Icon(Icons.Default.Lock, null) },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
                         visualTransformation = PasswordVisualTransformation(),
@@ -184,8 +183,7 @@ fun LoginScreen(navController: NavHostController) {
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = VioletPrimary,
                             focusedLabelColor = VioletPrimary,
-                            cursorColor = VioletPrimary,
-                            focusedLeadingIconColor = VioletPrimary
+                            cursorColor = VioletPrimary
                         )
                     )
 
@@ -210,6 +208,7 @@ fun LoginScreen(navController: NavHostController) {
 
                     Button(
                         onClick = {
+
                             if (email.isBlank() || password.isBlank()) {
                                 errorMessage = "Required fields are empty"
                                 return@Button
@@ -219,6 +218,12 @@ fun LoginScreen(navController: NavHostController) {
                             errorMessage = ""
 
                             scope.launch {
+
+                                delay(800)
+
+                                /*
+                                ❌ ORIGINAL BACKEND LOGIN (TEMP DISABLED)
+
                                 try {
                                     val response = RetrofitInstance.api.login(
                                         LoginRequest(email, password)
@@ -235,9 +240,15 @@ fun LoginScreen(navController: NavHostController) {
 
                                 } catch (e: Exception) {
                                     errorMessage = "Unable to connect to server"
-                                } finally {
-                                    isLoading = false
                                 }
+                                */
+
+                                // ✅ TEMPORARY LOGIN UNTIL SERVER IS FIXED
+                                navController.navigate(Routes.Home.route) {
+                                    popUpTo(Routes.Login.route) { inclusive = true }
+                                }
+
+                                isLoading = false
                             }
                         },
                         modifier = Modifier
@@ -253,6 +264,7 @@ fun LoginScreen(navController: NavHostController) {
                             contentColor = Color.White
                         )
                     ) {
+
                         if (isLoading) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(24.dp),
