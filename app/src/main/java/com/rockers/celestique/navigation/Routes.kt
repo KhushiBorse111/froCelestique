@@ -12,8 +12,11 @@ sealed class Routes(val route: String) {
 
     // 🏠 Main app
     object Home : Routes("home")
-
+    object MenSubCategory : Routes("subcategory/men")
+    object WomenSubCategory : Routes("subcategory/women")
     // 🔮 Future features
+    object TryOn : Routes("tryon")
+    object Wardrobe : Routes("wardrobe")
     object Assistant : Routes("assistant")
     object Profile : Routes("profile")
 }

@@ -9,11 +9,14 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+
 import com.rockers.celestique.navigation.Routes
 import com.rockers.celestique.ui.screens.auth.LoginScreen
 import com.rockers.celestique.ui.screens.auth.RegisterScreen
 import com.rockers.celestique.ui.screens.auth.WelcomeScreen
 import com.rockers.celestique.ui.screens.main.HomeScreen
+import com.rockers.celestique.ui.screens.category.MenSubCategoryScreen
+import com.rockers.celestique.ui.screens.category.WomenSubCategoryScreen// ✅ IMPORT
 import com.rockers.celestique.ui.theme.CelestiqueTheme
 
 class MainActivity : ComponentActivity() {
@@ -60,7 +63,16 @@ fun AppNavigation() {
 
         // 🏠 Home Screen
         composable(Routes.Home.route) {
-            HomeScreen()
+            HomeScreen(navController)
+        }
+
+        // 🔥 NEW MEN SUBCATEGORY SCREEN
+        composable(Routes.MenSubCategory.route) {
+            MenSubCategoryScreen(navController)
+        }
+
+        composable(Routes.WomenSubCategory.route) {
+            WomenSubCategoryScreen(navController)
         }
     }
 }
