@@ -123,9 +123,7 @@ fun HomeScreen(navController: NavController) {
                 Triple(R.drawable.category_shoes, "Shoes", "subcategory/shoes")
             )
 
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
 
                 items(categories) { (image, label, route) ->
 
@@ -139,18 +137,14 @@ fun HomeScreen(navController: NavController) {
                             }
                     ) {
 
-                        /* IMAGE */
-
                         Image(
                             painter = painterResource(image),
                             contentDescription = label,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(Color(0xFFF3EEFF)), // FIX for transparent images
+                                .background(Color(0xFFF3EEFF)),
                             contentScale = ContentScale.Crop
                         )
-
-                        /* GRADIENT OVERLAY */
 
                         Box(
                             modifier = Modifier
@@ -164,8 +158,6 @@ fun HomeScreen(navController: NavController) {
                                     )
                                 )
                         )
-
-                        /* TEXT */
 
                         Text(
                             text = label,
@@ -209,12 +201,7 @@ fun HomeScreen(navController: NavController) {
 
                 FeatureCard("Size Finder", Icons.Filled.Straighten)
                 FeatureCard("Skin Tone", Icons.Filled.Palette)
-
-                FeatureCard(
-                    "Smart Recommendation",
-                    Icons.Filled.Psychology,
-                    isSmallestText = true
-                )
+                FeatureCard("Your Style", Icons.Filled.Psychology)
             }
 
             Spacer(modifier = Modifier.height(22.dp))
@@ -347,13 +334,12 @@ fun SectionTitle(title: String) {
 @Composable
 fun FeatureCard(
     label: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    isSmallestText: Boolean = false
+    icon: androidx.compose.ui.graphics.vector.ImageVector
 ) {
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.width(115.dp)
+        modifier = Modifier.width(130.dp)
     ) {
 
         Card(
@@ -384,9 +370,10 @@ fun FeatureCard(
 
         Text(
             text = label,
-            fontSize = if (isSmallestText) 12.sp else 14.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
-            maxLines = 1
+            maxLines = 1,
+            softWrap = false
         )
     }
 }

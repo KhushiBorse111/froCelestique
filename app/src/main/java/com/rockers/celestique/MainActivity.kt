@@ -14,6 +14,8 @@ import com.rockers.celestique.navigation.Routes
 import com.rockers.celestique.ui.screens.auth.LoginScreen
 import com.rockers.celestique.ui.screens.auth.RegisterScreen
 import com.rockers.celestique.ui.screens.auth.WelcomeScreen
+import com.rockers.celestique.ui.screens.category.DressesSubCategoryScreen
+import com.rockers.celestique.ui.screens.category.JacketSubCategoryScreen
 import com.rockers.celestique.ui.screens.main.HomeScreen
 import com.rockers.celestique.ui.screens.category.MenSubCategoryScreen
 import com.rockers.celestique.ui.screens.category.WomenSubCategoryScreen// ✅ IMPORT
@@ -73,6 +75,12 @@ fun AppNavigation() {
 
         composable(Routes.WomenSubCategory.route) {
             WomenSubCategoryScreen(navController)
+        }
+        composable(Routes.DressesSubCategory.route) {
+            DressesSubCategoryScreen(navController)
+        }
+        composable(Routes.JacketSubCategory.route) {
+            JacketSubCategoryScreen(navController)
         }
     }
 }

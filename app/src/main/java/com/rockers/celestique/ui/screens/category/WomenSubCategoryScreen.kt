@@ -73,4 +73,3 @@ fun WomenSubCategoryScreen(navController: NavController) {
         }
     }
 }
-/*Style Category - MenSubCategoryScreen and WomenSubCategoryScreen build successfully(2 sub category screen completed)[AC]*/
